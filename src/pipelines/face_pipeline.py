@@ -46,7 +46,7 @@ def get_trained_model():
     if not student_db:
         return None
     
-    for student in student_db:
+    for student in student_db: 
         embedding = student.get('face_embedding')
         if embedding:
             X.append(np.array(embedding))
@@ -101,4 +101,5 @@ def predict_attendance(class_image_np):
 
         if best_match_score <= resemblance_threshold:
             detected_student[predicted_id] = True
+            
     return detected_student, all_students, len(encodings)
