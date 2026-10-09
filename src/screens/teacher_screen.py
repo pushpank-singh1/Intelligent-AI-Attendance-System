@@ -61,12 +61,12 @@ def teacher_screen_login():
             st.session_state['login_type'] = None
             st.rerun()
 
-    st.header('Login using password', text_alignment='center')
+    st.header("Login using password", text_alignment='center')
     st.space()
     st.space()
 
 
-    teacher_username = st.text_input("Enter username", placeholder='pushpanksingh')
+    teacher_username = st.text_input("Enter username", placeholder='Eg. pushpanksingh')
 
     teacher_pass = st.text_input("Enter password", type='password', placeholder="Enter password")
 
@@ -118,7 +118,7 @@ def teacher_screen_register():
 
 
 
-    st.header('Register your teacher profile')
+    st.header("Register your teacher profile")
 
     st.space()
     st.space()

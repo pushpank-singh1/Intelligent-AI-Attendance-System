@@ -73,7 +73,7 @@ def style_base_layout():
             }
                 
             h3, h4, p {
-                font-family: 'Outfit', sans-serif;    
+                font-family: 'Outfit', sans-serif;  
             }
                 
 
@@ -106,6 +106,28 @@ def style_base_layout():
 
             button:hover{
                 transform :scale(1.05)}
+
+            /* Text input background */
+            div[data-baseweb="input"] {
+                background-color: #ffffff !important;
+                border-radius: 12px !important;
+            }
+
+            /* Text inside input */
+            div[data-baseweb="input"] input {
+                background-color: #ffffff !important;
+                color: #222222 !important;
+            }
+
+            /* Placeholder text */
+            div[data-baseweb="input"] input::placeholder {
+                color: #777777 !important;
+            }
+
+            /* Input border */
+            div[data-baseweb="input"] {
+                border: 2px solid #4F8BF9 !important;
+            }
         </style>  
 
                 """
