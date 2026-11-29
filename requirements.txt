@@ -3,6 +3,11 @@ streamlit
 numpy
 pandas
 
+resemblyzer
+librosa
+soundfile
+torch
+
 # face recognition
 scikit-learn
 dlib-bin
