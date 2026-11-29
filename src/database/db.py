@@ -48,22 +48,57 @@ def create_subject(subject_code, name, section, teacher_id):
     response = supabase.table("subjects").insert(data).execute()
     return response.data
 
+# def get_teacher_subjects(teacher_id):
+#     response = supabase.table('subjects').select("*, subject_students(count), attendance_logs(timestamp)").eq("teacher_id", teacher_id).execute()
+#     subjects = response.data
+
+
+#     for sub in subjects:
+#         sub['total_students'] = sub.get("subject_students", [{}])[0].get('count', 0) if sub.get('subject_students') else 0
+#         attendance = sub.get('attendance_logs', [])
+#         unique_sessions = len(set(log['timestamp'] for log in attendance))
+#         sub['total_classes'] = unique_sessions
+
+
+#         sub.pop('subject_student', None)
+#         sub.pop('attendance_logs', None)
+
+#     return subjects
 def get_teacher_subjects(teacher_id):
-    response = supabase.table('subjects').select("*, subject_students(count), attendance_logs(timestamp)").eq("teacher_id", teacher_id).execute()
-    subjects = response.data
 
+    try:
+        response = (
+            supabase.table('subjects')
+            .select("*")
+            .eq("teacher_id", teacher_id)
+            .execute()
+        )
 
-    for sub in subjects:
-        sub['total_students'] = sub.get("subject_students", [{}])[0].get('count', 0) if sub.get('subject_students') else 0
-        attendance = sub.get('attendance_logs', [])
-        unique_sessions = len(set(log['timestamp'] for log in attendance))
-        sub['total_classes'] = unique_sessions
+        print("SUBJECTS FETCHED SUCCESSFULLY")
 
+        response = (
+            supabase.table('subjects')
+            .select("*, subject_students(count)")
+            .eq("teacher_id", teacher_id)
+            .execute()
+        )
 
-        sub.pop('subject_student', None)
-        sub.pop('attendance_logs', None)
+        print("STUDENT COUNTS FETCHED SUCCESSFULLY")
 
-    return subjects
+        response = (
+            supabase.table('subjects')
+            .select("*, attendance_logs(timestamp)")
+            .eq("teacher_id", teacher_id)
+            .execute()
+        )
+
+        print("ATTENDANCE LOGS FETCHED SUCCESSFULLY")
+
+        return response.data
+
+    except Exception as e:
+        print("SUBJECT FETCH ERROR:", repr(e))
+        raise
 
 
 def  enroll_student_to_subject(student_id, subject_id):
