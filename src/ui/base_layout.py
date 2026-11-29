@@ -29,7 +29,8 @@ def style_background_dashboard():
         <style>
 
                 .stApp {
-                    background: #E0E3FF !important;
+                    background: #A6AFFF !important;
+                    color: #302D2D !important;
                 }
 
         </style>  
@@ -60,7 +61,7 @@ def style_base_layout():
             h1 {
                 font-family: 'Climate Crisis', sans-serif !important;
                 font-size: 3.5rem !important;
-                line-height:1.1 1important;
+                line-height:1.1 !important;
                 margin-bottom:0rem !important;
             }
                 
@@ -107,26 +108,31 @@ def style_base_layout():
             button:hover{
                 transform :scale(1.05)}
 
-            /* Text input background */
-            div[data-baseweb="input"] {
-                background-color: #ffffff !important;
+            /* Input box container */
+            div[data-testid="stTextInput"] div[data-baseweb="input"] {
+                background-color: #FFFFFF !important;
+                border: 2px solid #4F8BF9 !important;
                 border-radius: 12px !important;
             }
 
-            /* Text inside input */
-            div[data-baseweb="input"] input {
-                background-color: #ffffff !important;
+            /* Actual input field */
+            div[data-testid="stTextInput"] input {
+                background-color: #FFFFFF !important;
                 color: #222222 !important;
+                -webkit-text-fill-color: #222222 !important;
             }
 
-            /* Placeholder text */
-            div[data-baseweb="input"] input::placeholder {
+            /* Placeholder */
+            div[data-testid="stTextInput"] input::placeholder {
                 color: #777777 !important;
+                -webkit-text-fill-color: #777777 !important;
+                opacity: 1 !important;
             }
 
-            /* Input border */
-            div[data-baseweb="input"] {
-                border: 2px solid #4F8BF9 !important;
+            /* Input focus */
+            div[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within {
+                border: 2px solid #5865F2 !important;
+                box-shadow: 0 0 0 2px rgba(88, 101, 242, 0.15) !important;
             }
         </style>  
 
